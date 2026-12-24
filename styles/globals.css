@@ -1,0 +1,274 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============ Tokens de tema ============ */
+:root {
+  --bg: 246 247 251;
+  --surface: 255 255 255;
+  --surface-2: 241 243 248;
+  --border: 226 229 238;
+  --text: 17 20 33;
+  --text-muted: 79 86 107;
+  --text-subtle: 123 130 150;
+  --success: 5 150 105;
+  --warning: 217 119 6;
+  --danger: 220 38 38;
+  --info: 2 132 199;
+  --accent: 79 70 229;
+  --accent-fg: 255 255 255;
+}
+
+:root[data-accent="blue"] { --accent: 37 99 235; }
+:root[data-accent="teal"] { --accent: 13 148 136; }
+:root[data-accent="rose"] { --accent: 225 29 72; }
+:root[data-accent="amber"] { --accent: 217 119 6; }
+
+:root.dark {
+  --bg: 10 12 19;
+  --surface: 17 20 30;
+  --surface-2: 24 28 41;
+  --border: 37 42 58;
+  --text: 236 238 245;
+  --text-muted: 163 169 189;
+  --text-subtle: 112 119 141;
+  --success: 52 211 153;
+  --warning: 251 191 36;
+  --danger: 248 113 113;
+  --info: 56 189 248;
+  --accent: 129 140 248;
+  --accent-fg: 15 17 30;
+}
+
+:root.dark[data-accent="blue"] { --accent: 96 165 250; }
+:root.dark[data-accent="teal"] { --accent: 45 212 191; }
+:root.dark[data-accent="rose"] { --accent: 251 113 133; }
+:root.dark[data-accent="amber"] { --accent: 251 191 36; }
+
+/* ============ Base ============ */
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  body {
+    @apply bg-bg text-fg font-sans text-sm;
+  }
+  ::selection {
+    background: rgb(var(--accent) / 0.25);
+  }
+  :focus-visible {
+    outline: 2px solid rgb(var(--accent));
+    outline-offset: 2px;
+  }
+  input[type="date"]::-webkit-calendar-picker-indicator {
+    opacity: 0.6;
+    cursor: pointer;
+  }
+  .dark input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+  }
+}
+
+/* ============ Componentes ============ */
+@layer components {
+  .card {
+    @apply rounded-xl border border-line bg-surface shadow-card;
+  }
+  .card-pad {
+    @apply p-5;
+  }
+  .card-title {
+    @apply text-[15px] font-semibold text-fg;
+  }
+  .card-subtitle {
+    @apply mt-0.5 text-xs text-fg-subtle;
+  }
+
+  .btn {
+    @apply inline-flex h-9 items-center justify-center gap-2 whitespace-nowrap rounded-lg px-3.5 text-sm font-medium transition
+      disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-sm {
+    @apply h-8 px-2.5 text-xs;
+  }
+  .btn-primary {
+    @apply btn bg-accent text-accent-fg shadow-sm hover:bg-accent/90;
+  }
+  .btn-secondary {
+    @apply btn border border-line bg-surface text-fg hover:bg-muted;
+  }
+  .btn-ghost {
+    @apply btn text-fg-muted hover:bg-muted hover:text-fg;
+  }
+  .btn-danger {
+    @apply btn bg-danger text-white hover:bg-danger/90;
+  }
+  .icon-btn {
+    @apply inline-flex h-9 w-9 items-center justify-center rounded-lg text-fg-muted transition hover:bg-muted hover:text-fg;
+  }
+
+  .label {
+    @apply mb-1.5 block text-xs font-medium text-fg-muted;
+  }
+  .input {
+    @apply h-9 w-full rounded-lg border border-line bg-surface px-3 text-sm text-fg placeholder:text-fg-subtle
+      transition focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20 disabled:opacity-60;
+  }
+  textarea.input {
+    @apply h-auto py-2;
+  }
+  .input-error {
+    @apply border-danger focus:border-danger focus:ring-danger/20;
+  }
+  .field-error {
+    @apply mt-1 text-xs text-danger;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2 py-0.5 text-[11px] font-medium;
+  }
+  .badge-neutral { @apply bg-muted text-fg-muted; }
+  .badge-accent { @apply bg-accent/10 text-accent; }
+  .badge-success { @apply bg-success/10 text-success; }
+  .badge-warning { @apply bg-warning/10 text-warning; }
+  .badge-danger { @apply bg-danger/10 text-danger; }
+  .badge-info { @apply bg-info/10 text-info; }
+
+  .chip {
+    @apply inline-flex h-8 items-center gap-1.5 rounded-full border border-line bg-surface px-3 text-xs font-medium text-fg-muted transition hover:border-fg-subtle hover:text-fg;
+  }
+  .chip-active {
+    @apply border-accent bg-accent/10 text-accent hover:border-accent hover:text-accent;
+  }
+
+  .data-table {
+    @apply w-full border-collapse text-sm;
+  }
+  .data-table th {
+    @apply sticky top-0 z-[1] border-b border-line bg-muted/70 px-4 py-2.5 text-left text-[11px] font-semibold uppercase tracking-wide text-fg-subtle backdrop-blur;
+  }
+  .data-table td {
+    @apply border-b border-line/70 px-4 py-3 align-middle text-fg;
+  }
+  .data-table tbody tr {
+    @apply transition-colors;
+  }
+  .data-table tbody tr:hover {
+    @apply bg-muted/60;
+  }
+  .data-table tbody tr:last-child td {
+    @apply border-b-0;
+  }
+
+  .tab {
+    @apply relative -mb-px whitespace-nowrap border-b-2 border-transparent px-1 pb-3 pt-1 text-sm font-medium text-fg-subtle transition hover:text-fg;
+  }
+  .tab-active {
+    @apply border-accent text-fg;
+  }
+
+  .nav-link {
+    @apply flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-fg-muted transition hover:bg-muted hover:text-fg;
+  }
+  .nav-link-active {
+    @apply bg-accent/10 text-accent hover:bg-accent/10 hover:text-accent;
+  }
+
+  .skeleton {
+    @apply animate-pulse rounded-md bg-muted;
+  }
+}
+
+/* ============ Animaciones ============ */
+@keyframes fade-in { from { opacity: 0 } to { opacity: 1 } }
+@keyframes slide-up { from { opacity: 0; transform: translateY(6px) } to { opacity: 1; transform: translateY(0) } }
+@keyframes pop-in { from { opacity: 0; transform: translateY(8px) scale(.98) } to { opacity: 1; transform: none } }
+.animate-fade-in { animation: fade-in .2s ease-out both; }
+.animate-slide-up { animation: slide-up .25s ease-out both; }
+.animate-pop-in { animation: pop-in .18s ease-out both; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
+/* ============ Scrollbars ============ */
+* { scrollbar-width: thin; scrollbar-color: rgb(var(--border)) transparent; }
+
+/* ============ Recharts ============ */
+.recharts-wrapper, .recharts-surface { outline: none; }
+.recharts-default-legend { font-size: 12px; }
+
+/* ============ Leaflet ============ */
+.leaflet-container {
+  font-family: inherit;
+  background: rgb(var(--surface-2));
+}
+.dark .leaflet-tile-pane {
+  filter: invert(1) hue-rotate(180deg) brightness(0.9) contrast(0.9) saturate(0.6);
+}
+.leaflet-popup-content-wrapper, .leaflet-popup-tip {
+  background: rgb(var(--surface));
+  color: rgb(var(--text));
+  border: 1px solid rgb(var(--border));
+  box-shadow: 0 12px 32px -8px rgb(15 23 42 / .25);
+}
+.leaflet-popup-content { margin: 10px 12px; font-size: 12px; line-height: 1.45; }
+.leaflet-control-zoom a {
+  background: rgb(var(--surface)) !important;
+  color: rgb(var(--text)) !important;
+  border-color: rgb(var(--border)) !important;
+}
+.leaflet-control-attribution {
+  background: rgb(var(--surface) / .85) !important;
+  color: rgb(var(--text-subtle)) !important;
+  font-size: 10px;
+}
+.leaflet-control-attribution a { color: rgb(var(--text-muted)) !important; }
+
+/* Pulso de eventos en vivo */
+.map-pulse {
+  position: relative;
+  display: block;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: var(--pulse);
+  border: 2px solid #fff;
+  box-shadow: 0 0 12px var(--pulse);
+}
+.map-pulse::before, .map-pulse::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 9999px;
+  border: 2px solid var(--pulse);
+  animation: map-pulse 1.8s ease-out infinite;
+}
+.map-pulse::after { animation-delay: .9s; }
+@keyframes map-pulse {
+  from { transform: scale(1); opacity: .9 }
+  to { transform: scale(4); opacity: 0 }
+}
+.live-dot {
+  position: relative;
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: currentColor;
+}
+.live-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: currentColor;
+  animation: map-pulse 1.4s ease-out infinite;
+}
+input[type="range"].timeline { accent-color: rgb(var(--accent)); }
+
+/* ============ Impresión ============ */
+@media print {
+  aside, header, .no-print { display: none !important; }
+}

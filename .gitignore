@@ -1,0 +1,31 @@
+# Dependencias
+node_modules/
+
+# Next.js
+.next/
+out/
+build/
+.vercel/
+
+# Pruebas
+coverage/
+
+# TypeScript
+*.tsbuildinfo
+
+# Variables de entorno (solo se permite el ejemplo con valores ficticios)
+.env
+.env.*
+!.env.example
+
+# Claves y certificados
+*.pem
+*.key
+
+# Registros
+*.log
+
+# Sistema y configuración local
+.DS_Store
+Thumbs.db
+.claude/settings.local.json
